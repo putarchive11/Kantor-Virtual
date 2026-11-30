@@ -32,7 +32,7 @@ async function boot() {
   });
 
   // Untuk pengujian otomatis.
-  window.__kantor = game;
+  window.__putOffice = game;
 }
 
 boot();

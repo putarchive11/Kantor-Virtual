@@ -1,9 +1,9 @@
 {
-  "name": "kantor-virtual",
+  "name": "put-office",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Kantor virtual 2D: agen AI sebagai NPC yang bisa diberi tugas",
+  "description": "Put Office: kantor 2D tempat agen AI bekerja sebagai NPC dan bisa diberi tugas",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

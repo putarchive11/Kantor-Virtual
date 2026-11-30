@@ -1,6 +1,6 @@
-# 🏢 Kantor Virtual · Al Hijaz
+# 🏢 Put Office · Al Hijaz
 
-Kantor 2D tempat **agen AI bekerja sebagai NPC**. Anda berjalan ke meja agen, menekan **E**, lalu memberi tugas. Jawaban agen mengalir langsung di panel samping. Agen menampilkan status *mengerjakan…* dan *✅ selesai!* di kantor, jadi Anda bisa pindah ke agen lain sambil menunggu.
+Put Office adalah kantor 2D tempat **agen AI bekerja sebagai NPC**. Anda berjalan ke meja agen, menekan **E**, lalu memberi tugas. Jawaban agen mengalir langsung di panel samping. Agen menampilkan status *mengerjakan…* dan *✅ selesai!* di kantor, jadi Anda bisa pindah ke agen lain sambil menunggu.
 
 | Agen | Status | Keahlian |
 |---|---|---|

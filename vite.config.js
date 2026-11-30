@@ -4,7 +4,7 @@ import { defineConfig, loadEnv } from 'vite';
 // dengan di Vercel, memakai variabel dari file .env.local.
 function localApi(mode) {
   return {
-    name: 'kantor-local-api',
+    name: 'put-office-local-api',
     configureServer(server) {
       const env = loadEnv(mode, process.cwd(), '');
       for (const k of ['ANTHROPIC_API_KEY', 'GEMINI_API_KEY', 'GEMINI_MODEL', 'GEMINI_MODEL_LITE', 'OFFICE_PASSCODE', 'MOCK_API']) {
