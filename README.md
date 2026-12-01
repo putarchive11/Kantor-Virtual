@@ -1,11 +1,14 @@
-# 🏢 Put Office · Al Hijaz
+# 🏢 Put Office
 
-Put Office adalah kantor 2D tempat **agen AI bekerja sebagai NPC**. Anda berjalan ke meja agen, menekan **E**, lalu memberi tugas. Jawaban agen mengalir langsung di panel samping. Agen menampilkan status *mengerjakan…* dan *✅ selesai!* di kantor, jadi Anda bisa pindah ke agen lain sambil menunggu.
+**AI Agent for Running Online Store & Web Designer**
+
+Put Office adalah kantor isometrik (tampak 3D) tempat **agen AI bekerja sebagai NPC**. Anda berjalan ke meja agen, menekan **E**, lalu memberi tugas. Jawaban agen mengalir langsung di panel samping. Agen menampilkan status *mengerjakan…* dan *✅ selesai!* di kantor, jadi Anda bisa pindah ke agen lain sambil menunggu.
 
 | Agen | Status | Keahlian |
 |---|---|---|
 | 📊 **Analis Marketplace** | aktif | Analisis file export Seller Centre (Excel/CSV): funnel, optimasi toko, promo, ROAS impas, GMV Max, CPAS |
 | 🎬 **Sutradara Video Ads** | aktif | Kartu Kesiapan → angle → brief 4 pilar → script berwarna + 5 hook → shot list → evaluasi iklan (kerangka Video Ads 101, dengan rambu syariat) |
+| 🎨 Web Designer | segera | Meja dan papan rancangan sudah disiapkan untuk agen perancang web |
 | 🕋 Kreator Konten Umrah | segera | — |
 | 💬 CS Closing Chat | segera | — |
 
@@ -70,9 +73,12 @@ Model bisa dipilih per agen di bawah kotak tugas.
 
 ## Menambah agen baru
 
-1. `src/agents.js`: tambahkan entri (id, nama, ikon, warna baju, posisi meja, tombol cepat), lalu set `active: true`.
+1. `src/agents.js`: tambahkan entri (id, nama, ikon, warna baju, posisi meja `desk` dalam ubin, tombol cepat), lalu set `active: true`.
 2. `api/_prompts.js`: tambahkan system prompt dengan **id yang sama**.
-3. Meja untuk `umrah` dan `closing` sudah disiapkan. Cukup aktifkan dan isi prompt-nya.
+3. `src/game/layout.js`: tambahkan area lantainya di `ZONES`. Ikon melayangnya digambar di `ICONS` (`src/game/textures.js`).
+4. Meja untuk `webdesigner`, `umrah`, dan `closing` sudah disiapkan. Cukup aktifkan (`active: true`, `greeting`, `quick`) dan isi prompt-nya.
+
+`npm test` ikut memeriksa denah: meja tidak boleh menimpa perabot, dan pemain harus bisa berjalan ke depan setiap meja.
 
 ## Struktur
 
@@ -82,7 +88,9 @@ api/_gemini.js        streaming Gemini + model cadangan
 api/_claude.js        streaming Claude
 api/_prompts.js       system prompt tiap agen
 src/game/OfficeScene.js  ruangan, perabot, agen, pemain, kamera
-src/game/textures.js  semua grafis pixel-art digambar dengan kode (tanpa aset)
+src/game/iso.js       proyeksi isometrik: bidang logis datar ↔ layar, urutan gambar
+src/game/layout.js    denah: karpet, area lantai, perabot, titik meja, penghalang
+src/game/textures.js  semua grafis isometrik digambar dengan kode (tanpa aset)
 src/game/path.js      A* untuk klik-untuk-berjalan
 src/ui.js             HUD biaya, daftar agen, panel tugas, kode akses
 src/tabular.js        parser angka Indonesia/Inggris, ringkasan numerik, CSV

@@ -6,23 +6,33 @@ import { on } from './store.js';
 
 async function boot() {
   // Tunggu font supaya label di kanvas tidak memakai font cadangan (maks 1,5 detik).
-  await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 1500))]);
+  // Papan nama dan label digambar di kanvas, jadi tiap ketebalan huruf dimuat dulu.
+  const faces = ['700 12px', '800 12px'].map((f) => document.fonts?.load(`${f} "Plus Jakarta Sans"`));
+  await Promise.race([Promise.all([document.fonts?.ready, ...faces]).catch(() => {}), new Promise((r) => setTimeout(r, 1500))]);
+
+  // Kanvas dirender pada kerapatan piksel layar (maks 2×) supaya gambar vektor tetap tajam di HP.
+  const host = document.getElementById('game');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const size = () => ({ w: Math.max(1, Math.round(host.clientWidth * dpr)), h: Math.max(1, Math.round(host.clientHeight * dpr)) });
+  const first = size();
 
   const game = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'game',
-    pixelArt: true,
-    backgroundColor: '#16141c',
-    // RESIZE: kanvas mengisi layar; kamera yang mengatur zoom (lihat OfficeScene.fitCamera).
-    scale: { mode: Phaser.Scale.RESIZE, width: '100%', height: '100%' },
-    physics: { default: 'arcade', arcade: { debug: false } },
+    antialias: true,
+    backgroundColor: '#13111a',
+    // Ukuran kanvas diatur sendiri (lihat ResizeObserver di bawah); kamera yang mengatur zoom.
+    scale: { mode: Phaser.Scale.NONE, width: first.w, height: first.h, zoom: 1 / dpr },
     input: { keyboard: { capture: [] } },
     scene: [OfficeScene],
+    callbacks: { preBoot: (g) => g.registry.set('dpr', dpr) },
   });
 
-  // Panel membuka/menutup mengubah lebar area game → hitung ulang skala.
-  const host = document.getElementById('game');
-  new ResizeObserver(() => game.scale.refresh()).observe(host);
+  // Panel membuka/menutup atau layar diputar mengubah area game → sesuaikan ukuran kanvas.
+  new ResizeObserver(() => {
+    const s = size();
+    game.scale.resize(s.w, s.h);
+  }).observe(host);
 
   on('scene-ready', () => {
     initUI();

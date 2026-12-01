@@ -12,7 +12,7 @@ export const AGENTS = [
     tier: 'mantap',
     acceptsFile: true,
     look: { shirt: 0x2f9e6e, pants: 0x2d3142, hair: 0x2a1f1a, skin: 0xe8b98a, cap: null },
-    spot: { x: 7, y: 5 }, // posisi meja dalam satuan tile (32px)
+    desk: { x: 2.2, y: 2 }, // sudut belakang meja, dalam ubin (lihat src/game/layout.js)
     greeting:
       'Assalamu’alaikum. Saya **Analis Marketplace**. Lampirkan file export dari Seller Centre (Excel/CSV) — performa toko, produk, atau iklan — lalu sebutkan toko dan periodenya. Saya petakan funnel-nya dan beri maksimal 5 aksi prioritas.',
     quick: [
@@ -32,7 +32,7 @@ export const AGENTS = [
     tier: 'hemat',
     acceptsFile: true,
     look: { shirt: 0xd9534f, pants: 0x30343f, hair: 0x1b1b1b, skin: 0xd9a066, cap: 0xf4f1e8 },
-    spot: { x: 23, y: 5 },
+    desk: { x: 6.2, y: 2 },
     greeting:
       'Assalamu’alaikum. Saya **Sutradara Video Ads**. Sebutkan produknya (nama, harga, siapa pembelinya, keunggulan), nanti saya buatkan dari Kartu Kesiapan sampai script berwarna, 5 hook, dan shot list — sesuai rambu syariat dan kebijakan Meta.',
     quick: [
@@ -43,6 +43,16 @@ export const AGENTS = [
     ],
   },
   {
+    id: 'webdesigner',
+    name: 'Web Designer',
+    short: 'Web',
+    role: 'Rancang landing page & tampilan web — segera hadir',
+    icon: '🎨',
+    active: false,
+    look: { shirt: 0x8b5cf6, pants: 0x2d3142, hair: 0x1b1b1b, skin: 0xe0ac7e, cap: null },
+    desk: { x: 10.4, y: 2 },
+  },
+  {
     id: 'umrah',
     name: 'Kreator Konten Umrah',
     short: 'Umrah',
@@ -50,7 +60,7 @@ export const AGENTS = [
     icon: '🕋',
     active: false,
     look: { shirt: 0xf4f1e8, pants: 0xf4f1e8, hair: 0x2a1f1a, skin: 0xe0ac7e, cap: 0xffffff },
-    spot: { x: 7, y: 14 },
+    desk: { x: 3.65, y: 8 },
   },
   {
     id: 'closing',
@@ -60,7 +70,7 @@ export const AGENTS = [
     icon: '💬',
     active: false,
     look: { shirt: 0x5b7cfa, pants: 0x2d3142, hair: 0x3a2a20, skin: 0xe8b98a, cap: null },
-    spot: { x: 23, y: 14 },
+    desk: { x: 9.65, y: 8 },
   },
 ];
 

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Put Office: kantor 2D tempat agen AI bekerja sebagai NPC dan bisa diberi tugas",
+  "description": "Put Office: kantor isometrik tempat agen AI bekerja sebagai NPC dan bisa diberi tugas",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
