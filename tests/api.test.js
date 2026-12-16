@@ -148,3 +148,15 @@ test('handler tanpa API key (bukan mock) → 500 yang jelas', async () => {
   assert.equal(res.statusCode, 500);
   assert.match(res.body(), /GEMINI_API_KEY/);
 });
+
+test('setiap agen aktif di tampilan punya system prompt di server, dan sebaliknya', async () => {
+  const { AGENTS: tampil } = await import('../src/agents.js');
+  const { AGENTS: server } = await import('../api/_prompts.js');
+  for (const a of tampil) {
+    assert.ok(a.active, `agen ${a.id} belum aktif`);
+    assert.ok(server[a.id]?.system.length > 500, `prompt ${a.id} kosong`);
+    assert.ok(a.greeting && a.quick?.length >= 3, `sapaan/tombol cepat ${a.id} kurang`);
+    assert.ok(!validate({ agentId: a.id, messages: [{ role: 'user', content: 'hai' }] }).error);
+  }
+  assert.deepEqual(Object.keys(server).sort(), tampil.map((a) => a.id).sort());
+});
