@@ -62,8 +62,9 @@ npm test                      # uji unit
 
 ## Noah Tower (tampilan menara)
 
-Halaman statis di `/menara/index.html` (berkas `public/menara/index.html`): penampang menara lima lantai dengan agen berjas yang berjalan antar ruangan, naik lift, rapat, jam kopi, dan jeda salat. Tombol di panel kiri memicu rapat, jam kopi, dan jeda salat.
+Halaman statis di `/menara/index.html` (berkas `public/menara/index.html`, latar `public/menara/bg.jpg`): penampang menara lima lantai dengan agen berjas yang berjalan antar ruangan, naik lift, rapat, jam kopi, dan jeda salat. Tombol di panel kiri memicu rapat, jam kopi, dan jeda salat.
 
+- Latar `bg.jpg` adalah gambar penampang gedung (tanpa orang dan tanpa tulisan); papan nama, label ruangan, panel, dan agen digambar di atasnya lewat SVG. Mengganti latar berarti mengatur ulang koordinat kursi dan titik jalan agen.
 - Murni tampilan simulasi di browser: tidak memanggil API, tidak memakai kunci apa pun, dan tidak membaca data toko.
 - Angka pada papan grafik (ROAS, CTR, biaya) adalah **data contoh**, bukan data nyata.
 - Agen Direktur dan Meta Ads di sana baru gambaran rencana; agen yang aktif tetap yang ada di `src/agents.js`.
