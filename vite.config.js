@@ -1,4 +1,5 @@
 import { defineConfig, loadEnv } from 'vite';
+import { resolve } from 'node:path';
 
 // Saat `npm run dev`, /api/agent dilayani langsung oleh fungsi serverless yang sama
 // dengan di Vercel, memakai variabel dari file .env.local.
@@ -27,5 +28,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [localApi(mode)],
   build: {
     chunkSizeWarningLimit: 2000,
+    // Halaman utama = Noah Tower (index.html); ruang kerja agen ada di /kantor/.
+    rollupOptions: { input: { main: resolve('index.html'), kantor: resolve('kantor/index.html') } },
   },
 }));

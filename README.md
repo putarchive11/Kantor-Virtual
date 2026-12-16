@@ -46,7 +46,7 @@ Isi **minimal satu** key AI. Pilihan model di panel otomatis mengikuti key yang 
 3. Sebelum klik **Deploy**, buka **Environment Variables** dan isi:
    - `GEMINI_API_KEY` dan/atau `ANTHROPIC_API_KEY` = API key dari langkah 1
    - `OFFICE_PASSCODE` = kode akses pilihan Anda (minimal 8 karakter, jangan dipakai di tempat lain)
-4. Klik **Deploy**. Buka URL `*.vercel.app` yang diberikan, dekati meja agen, tekan **E**, lalu masukkan kode akses saat diminta.
+4. Klik **Deploy**. Buka URL `*.vercel.app` yang diberikan, buka **Beri tugas ke agen** (`/kantor/`), dekati meja agen, tekan **E**, lalu masukkan kode akses saat diminta.
 
 > GitHub Pages **tidak bisa** dipakai karena tidak menjalankan fungsi `/api/agent`. Gunakan Vercel.
 
@@ -60,12 +60,14 @@ npm run dev                   # buka http://localhost:5173
 npm test                      # uji unit
 ```
 
-## Noah Tower (tampilan menara)
+## Noah Tower (halaman utama)
 
-Halaman statis di `/menara/index.html` (berkas `public/menara/index.html`, latar `public/menara/bg.jpg`): penampang menara lima lantai dengan agen berjas yang berjalan antar ruangan, naik lift, rapat, jam kopi, dan jeda salat. Tombol di panel kiri memicu rapat, jam kopi, dan jeda salat.
+Alamat utama (`/`) menampilkan **Noah Tower**: penampang menara lima lantai dengan agen berjas yang berjalan antar ruangan, naik lift, rapat, jam kopi, dan jeda salat. Berkasnya `index.html`, latarnya `public/bg.jpg`. Tombol di panel kiri memicu rapat, jam kopi, dan jeda salat.
+
+Ruang kerja agen yang sebenarnya (obrolan, lampiran file, batas biaya, kode akses) ada di **`/kantor/`** (`kantor/index.html`). Tombol "Beri tugas ke agen" di Noah Tower membukanya. Alamat lama `/menara/` dialihkan ke `/`.
 
 - Latar `bg.jpg` adalah gambar penampang gedung (tanpa orang dan tanpa tulisan); papan nama, label ruangan, panel, dan agen digambar di atasnya lewat SVG. Mengganti latar berarti mengatur ulang koordinat kursi dan titik jalan agen.
-- Murni tampilan simulasi di browser: tidak memanggil API, tidak memakai kunci apa pun, dan tidak membaca data toko.
+- Noah Tower murni tampilan simulasi di browser: tidak memanggil API, tidak memakai kunci apa pun, dan tidak membaca data toko.
 - Angka pada papan grafik (ROAS, CTR, biaya) adalah **data contoh**, bukan data nyata.
 - Agen Direktur dan Meta Ads di sana baru gambaran rencana; agen yang aktif tetap yang ada di `src/agents.js`.
 
