@@ -5,7 +5,9 @@
   "outputDirectory": "dist",
   "redirects": [
     { "source": "/menara", "destination": "/", "permanent": false },
-    { "source": "/menara/:path*", "destination": "/", "permanent": false }
+    { "source": "/menara/:path*", "destination": "/", "permanent": false },
+    { "source": "/kantor", "destination": "/", "permanent": false },
+    { "source": "/kantor/:path*", "destination": "/", "permanent": false }
   ],
   "headers": [
     {

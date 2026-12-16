@@ -12,7 +12,7 @@ export const AGENTS = [
     tier: 'mantap',
     acceptsFile: true,
     look: { shirt: 0x2f9e6e, pants: 0x2d3142, hair: 0x2a1f1a, skin: 0xe8b98a, cap: null },
-    desk: { x: 2.2, y: 2 }, // sudut belakang meja, dalam ubin (lihat src/game/layout.js)
+    desk: { x: 2.2, y: 2 }, // posisi meja (warisan kantor lama; tidak dipakai Noah Tower)
     greeting:
       'Assalamu’alaikum. Saya **Analis Marketplace**. Lampirkan file export dari Seller Centre (Excel/CSV) — performa toko, produk, atau iklan — lalu sebutkan toko dan periodenya. Saya petakan funnel-nya dan beri maksimal 5 aksi prioritas.',
     quick: [

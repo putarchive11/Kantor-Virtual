@@ -1,8 +1,8 @@
-# 🏢 Put Office
+# 🏢 Noah Tower (Put Office)
 
 **AI Agent for Running Online Store & Web Designer**
 
-Put Office adalah kantor isometrik (tampak 3D) tempat **agen AI bekerja sebagai NPC**. Anda berjalan ke meja agen, menekan **E**, lalu memberi tugas. Jawaban agen mengalir langsung di panel samping. Agen menampilkan status *mengerjakan…* dan *✅ selesai!* di kantor, jadi Anda bisa pindah ke agen lain sambil menunggu.
+Noah Tower adalah kantor lima lantai tempat **agen AI bekerja**. Buka alamat utama, **klik agen** di menara, lalu beri tugas lewat panel samping. Jawaban agen mengalir langsung di panel. Saat agen mengerjakan tugas, ia kembali ke mejanya dan bubble-nya berbunyi *sedang mengerjakan*; setelah selesai muncul *Tugas selesai*.
 
 | Agen | Status | Keahlian |
 |---|---|---|
@@ -15,8 +15,8 @@ Put Office adalah kantor isometrik (tampak 3D) tempat **agen AI bekerja sebagai 
 ## Cara kerja
 
 ```
-Browser (Phaser 3)  ──POST /api/agent──▶  Fungsi serverless Vercel  ──▶  Gemini API (gratis)
-  kantor, panel,       agentId + pesan       memilih system prompt,        atau Claude API (berbayar)
+Browser (Noah Tower)──POST /api/agent──▶  Fungsi serverless Vercel  ──▶  Gemini API (gratis)
+  menara, panel,       agentId + pesan       memilih system prompt,        atau Claude API (berbayar)
   baca Excel/CSV       + kode akses          menyimpan API key
 ```
 
@@ -60,36 +60,33 @@ npm run dev                   # buka http://localhost:5173
 npm test                      # uji unit
 ```
 
-## Noah Tower (halaman utama)
+## Satu halaman: Noah Tower
 
-Alamat utama (`/`) menampilkan **Noah Tower**: penampang menara lima lantai dengan agen berjas yang berjalan antar ruangan, naik lift, rapat, jam kopi, dan jeda salat. Berkasnya `index.html`, latarnya `public/bg.jpg`. Tombol di panel kiri memicu rapat, jam kopi, dan jeda salat.
+Semuanya ada di alamat utama (`/`). Tidak ada lagi `/kantor/`; alamat lama (`/kantor`, `/menara`) dialihkan ke `/`.
 
-Ruang kerja agen yang sebenarnya (obrolan, lampiran file, batas biaya, kode akses) ada di **`/kantor/`** (`kantor/index.html`). Tombol "Beri tugas ke agen" di Noah Tower membukanya. Alamat lama `/menara/` dialihkan ke `/`.
-
-- Latar `bg.jpg` adalah gambar penampang gedung (tanpa orang dan tanpa tulisan); papan nama, label ruangan, panel, dan agen digambar di atasnya lewat SVG. Mengganti latar berarti mengatur ulang koordinat kursi dan titik jalan agen.
-- Noah Tower murni tampilan simulasi di browser: tidak memanggil API, tidak memakai kunci apa pun, dan tidak membaca data toko.
-- Angka pada papan grafik (ROAS, CTR, biaya) adalah **data contoh**, bukan data nyata.
-- Agen Direktur dan Meta Ads di sana baru gambaran rencana; agen yang aktif tetap yang ada di `src/agents.js`.
+- `index.html`: penampang menara (SVG di atas latar `public/bg.jpg`), agen berjas yang berjalan, naik lift, rapat, jam kopi, dan jeda salat, ditambah HUD biaya, daftar agen, panel tugas, dan kode akses.
+- `src/tower-main.js`: menghubungkan klik agen di menara ke panel (`src/ui.js`), dan status kerja agen ke gerak agen di menara.
+- Agen **Direktur** dan **Meta Ads** baru gambaran rencana: kliknya hanya memunculkan pemberitahuan. Agen yang aktif adalah yang ada di `src/agents.js` (Analis, Sutradara).
+- Gerak jalan agen di menara adalah simulasi tampilan. Ia tidak mengubah hasil kerja agen.
+- Angka pada papan grafik (ROAS, CTR, biaya) adalah **data contoh**.
+- Latar `bg.jpg` adalah gambar penampang gedung tanpa orang dan tulisan. Mengganti latar berarti mengatur ulang koordinat kursi dan titik jalan agen.
 
 ## Kontrol
 
 | Aksi | Desktop | HP |
 |---|---|---|
-| Berjalan | `W A S D` / panah, atau klik lantai | ketuk lantai |
-| Bicara dengan agen | `E` / `Enter` di dekat meja, atau klik agen | ketuk agen / tombol hijau |
+| Beri tugas | klik agen di menara, atau tombol nama agen di bilah atas | ketuk agen |
 | Tutup panel | `Esc` | ✕ |
 | Kirim tugas | `Enter` (`Shift+Enter` untuk baris baru) | Kirim |
+| Rapat, kopi, salat | tombol di panel kiri menara | sama |
 
 Model bisa dipilih per agen di bawah kotak tugas.
 
 ## Menambah agen baru
 
-1. `src/agents.js`: tambahkan entri (id, nama, ikon, warna baju, posisi meja `desk` dalam ubin, tombol cepat), lalu set `active: true`.
+1. `src/agents.js`: tambahkan entri (id, nama, ikon, tombol cepat), lalu set `active: true`.
 2. `api/_prompts.js`: tambahkan system prompt dengan **id yang sama**.
-3. `src/game/layout.js`: tambahkan area lantainya di `ZONES`. Ikon melayangnya digambar di `ICONS` (`src/game/textures.js`).
-4. Meja untuk `webdesigner`, `umrah`, dan `closing` sudah disiapkan. Cukup aktifkan (`active: true`, `greeting`, `quick`) dan isi prompt-nya.
-
-`npm test` ikut memeriksa denah: meja tidak boleh menimpa perabot, dan pemain harus bisa berjalan ke depan setiap meja.
+3. Agen sudah punya meja dan tokoh di menara (`analis`, `sutradara`, `web`, `umrah`, `closing`, `meta`, `direktur`). Pemetaan id menara ke id agen ada di `src/tower-main.js` (`web` = `webdesigner`).
 
 ## Struktur
 
@@ -98,11 +95,8 @@ api/agent.js          fungsi serverless: validasi, kode akses, pilih penyedia, h
 api/_gemini.js        streaming Gemini + model cadangan
 api/_claude.js        streaming Claude
 api/_prompts.js       system prompt tiap agen
-src/game/OfficeScene.js  ruangan, perabot, agen, pemain, kamera
-src/game/iso.js       proyeksi isometrik: bidang logis datar ↔ layar, urutan gambar
-src/game/layout.js    denah: karpet, area lantai, perabot, titik meja, penghalang
-src/game/textures.js  semua grafis isometrik digambar dengan kode (tanpa aset)
-src/game/path.js      A* untuk klik-untuk-berjalan
+index.html            Noah Tower: menara, agen, HUD, panel
+src/tower-main.js     penghubung menara dan panel tugas
 src/ui.js             HUD biaya, daftar agen, panel tugas, kode akses
 src/tabular.js        parser angka Indonesia/Inggris, ringkasan numerik, CSV
 tests/                uji unit (node --test)
