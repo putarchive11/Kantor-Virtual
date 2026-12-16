@@ -46,7 +46,7 @@ Isi **minimal satu** key AI. Pilihan model di panel otomatis mengikuti key yang 
 3. Sebelum klik **Deploy**, buka **Environment Variables** dan isi:
    - `GEMINI_API_KEY` dan/atau `ANTHROPIC_API_KEY` = API key dari langkah 1
    - `OFFICE_PASSCODE` = kode akses pilihan Anda (minimal 8 karakter, jangan dipakai di tempat lain)
-4. Klik **Deploy**. Buka URL `*.vercel.app` yang diberikan, buka **Beri tugas ke agen** (`/kantor/`), dekati meja agen, tekan **E**, lalu masukkan kode akses saat diminta.
+4. Klik **Deploy**. Buka URL `*.vercel.app` yang diberikan, klik salah satu agen di menara, lalu masukkan kode akses saat diminta.
 
 > GitHub Pages **tidak bisa** dipakai karena tidak menjalankan fungsi `/api/agent`. Gunakan Vercel.
 
