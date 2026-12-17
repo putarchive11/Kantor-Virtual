@@ -11,6 +11,8 @@ Noah Tower adalah kantor lima lantai tempat **agen AI bekerja**. Buka alamat uta
 | 🎨 **Web Designer** | aktif | Rencana desain + kode HTML utuh untuk landing page dan halaman produk (cepat, mobile-first, tanpa klaim karangan) |
 | 🕋 **Kreator Konten Umrah** | aktif | Caption, script reels, dan copy iklan Kunci Umroh Mandiri dengan dalil bersumber dan rambu syariat |
 | 💬 **CS Closing Chat** | aktif | Balasan siap kirim per bubble, bedah chat gagal closing, follow up (kerangka Teknik Closing & Sales Mastery) |
+| 📈 **Meta Ads** | aktif | Menganalisa data iklan Meta yang ditempel/diunggah, menandai iklan 🟢🟡🔴 dan memberi tindakan (belum terhubung ke akun Meta) |
+| 🧭 **Direktur** | aktif | Prioritas, pembagian tugas ke agen lain, ringkasan, bantu keputusan |
 
 ## Cara kerja
 
@@ -66,7 +68,7 @@ Semuanya ada di alamat utama (`/`). Tidak ada lagi `/kantor/`; alamat lama (`/ka
 
 - `index.html`: penampang menara (SVG di atas latar `public/bg.jpg`), agen berjas yang berjalan, naik lift, rapat, jam kopi, dan jeda salat, ditambah HUD biaya, daftar agen, panel tugas, dan kode akses.
 - `src/tower-main.js`: menghubungkan klik agen di menara ke panel (`src/ui.js`), dan status kerja agen ke gerak agen di menara.
-- Agen **Direktur** dan **Meta Ads** baru gambaran rencana: kliknya hanya memunculkan pemberitahuan. Kelima agen lainnya (Analis, Sutradara, Web, Umrah, Closing) aktif dan membuka panel tugas.
+- Ketujuh agen aktif dan membuka panel tugas. **Meta Ads** menganalisa data iklan yang ditempel atau diunggah; ia belum terhubung ke akun Meta dan tidak bisa menghentikan iklan sendiri. **Direktur** menyusun prioritas dan membagi tugas ke agen lain, tanpa akses ke hasil kerja mereka.
 - Gerak jalan agen di menara adalah simulasi tampilan. Ia tidak mengubah hasil kerja agen.
 - Angka pada papan grafik (ROAS, CTR, biaya) adalah **data contoh**.
 - Latar `bg.jpg` adalah gambar penampang gedung tanpa orang dan tulisan. Mengganti latar berarti mengatur ulang koordinat kursi dan titik jalan agen.
@@ -86,7 +88,7 @@ Model bisa dipilih per agen di bawah kotak tugas.
 
 1. `src/agents.js`: tambahkan entri (id, nama, ikon, tombol cepat), lalu set `active: true`.
 2. `api/_prompts.js`: tambahkan system prompt dengan **id yang sama**.
-3. Agen sudah punya meja dan tokoh di menara (`analis`, `sutradara`, `web`, `umrah`, `closing`, `meta`, `direktur`). Pemetaan id menara ke id agen ada di `src/tower-main.js` (`web` = `webdesigner`).
+3. Agen sudah punya meja dan tokoh di menara (`analis`, `sutradara`, `web`, `umrah`, `closing`, `meta`, `direktur`). Pemetaan id menara ke id agen ada di `src/tower-main.js` (hanya `web` = `webdesigner`).
 
 ## Struktur
 

@@ -102,6 +102,46 @@ export const AGENTS = [
       { label: 'Follow up 7 hari', text: 'Buatkan urutan follow up 7 hari untuk calon pembeli yang belum membayar. Produk: … Terakhir ia bilang: …' },
     ],
   },
+  {
+    id: 'meta',
+    name: 'Meta Ads',
+    short: 'Meta Ads',
+    role: 'Analisa iklan Meta dari data yang ditempel, tandai iklan boncos',
+    icon: '📈',
+    active: true,
+    tier: 'hemat',
+    acceptsFile: true,
+    look: { shirt: 0x1d6fd6, pants: 0x2d3142, hair: 0x1b1b1b, skin: 0xe0ac7e, cap: null },
+    desk: { x: 1, y: 1 },
+    greeting:
+      'Assalamu’alaikum. Saya **Meta Ads**. Tempel angka iklan atau lampirkan export Ads Manager (CSV/Excel), lalu sebutkan harga jual dan margin produknya. Saya tandai iklan 🟢 sehat, 🟡 pantau, 🔴 boncos beserta alasannya. Saya belum terhubung ke akun Meta, jadi tidak bisa menghentikan iklan sendiri; Sir yang menekan tombolnya di Ads Manager.',
+    quick: [
+      { label: 'Cek iklan boncos', text: 'Cek iklan terlampir mana yang boncos. Harga jual: Rp…, ROAS impas: …, iklan sudah tayang … hari.' },
+      { label: 'Atur aturan boncos', text: 'Bantu tetapkan aturan iklan boncos untuk produk: … Harga jual Rp…, margin …%, budget harian Rp…' },
+      { label: 'Diagnosis CTR rendah', text: 'CTR iklan saya rendah. Datanya: biaya Rp…, impresi …, klik …, hook rate …%. Tahap mana yang bocor?' },
+      { label: 'Rencana naikkan budget', text: 'Iklan ini sudah untung: … Bantu rencanakan kenaikan budget bertahap yang aman.' },
+    ],
+  },
+  {
+    id: 'direktur',
+    name: 'Direktur',
+    short: 'Direktur',
+    role: 'Tentukan prioritas, bagi tugas ke agen, ringkasan harian',
+    icon: '🧭',
+    active: true,
+    tier: 'mantap',
+    acceptsFile: false,
+    look: { shirt: 0x14181d, pants: 0x14181d, hair: 0x1b1b1b, skin: 0xe0ac7e, cap: null },
+    desk: { x: 1, y: 1 },
+    greeting:
+      'Assalamu’alaikum. Saya **Direktur**. Ceritakan tujuan atau masalah usaha Sir hari ini. Saya susun 3 prioritas, tunjuk agen pelaksananya, dan siapkan kalimat perintah yang tinggal ditempel. Saya hanya tahu apa yang Sir tulis di sini, dan tidak mengarang angka.',
+    quick: [
+      { label: 'Prioritas hari ini', text: 'Bantu susun 3 prioritas hari ini. Kondisi usaha saya: … Target: …' },
+      { label: 'Bagi tugas ke tim agen', text: 'Saya mau: … Tolong bagi pekerjaannya ke agen yang tepat, beserta perintah siap tempel untuk masing-masing.' },
+      { label: 'Ringkasan mingguan', text: 'Buatkan ringkasan mingguan (hasil, masalah, tindakan) dari catatan ini: …' },
+      { label: 'Bantu ambil keputusan', text: 'Saya ragu antara … dan … Data yang ada: … Bantu bandingkan pilihan, risiko, dan data yang menentukan.' },
+    ],
+  },
 ];
 
 export const agentById = (id) => AGENTS.find((a) => a.id === id);
